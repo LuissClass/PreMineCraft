@@ -12,7 +12,6 @@ public class Mob extends Entidad{
             // Si todavia no hay un contrincante asignado se ejecuta puedenCombatir para ver si se asigna uno nuevo
             // Tras concretar un ataque se rompe el bucle
             if (contrincanteActual != null || (entidad.keepAlive() && puedenCombatir(entidad))) {
-                System.out.println(getTipoEntidad() + " " + getId() + " va a atacar a " + contrincanteActual.getTipoEntidad() + " " + contrincanteActual.getId());
                 combate();
                 break;
             }
