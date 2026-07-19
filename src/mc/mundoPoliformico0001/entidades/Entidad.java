@@ -1,7 +1,7 @@
-package MC.mundoPoliformico0001.Entidades;
+package mc.mundoPoliformico0001.entidades;
 
-import MC.mundoPoliformico0001.Mundo;
-import MC.mundoPoliformico0001.TiposDeObjetos.TipoEntidad;
+import mc.mundoPoliformico0001.Mundo;
+import mc.mundoPoliformico0001.tiposDeObjetos.TipoEntidad;
 
 public class Entidad implements IEntidad{
     private int ticksDeVida = 0;
@@ -19,40 +19,32 @@ public class Entidad implements IEntidad{
     }
 
     public void update() {
-        aumentarTicksDeVida();
-        keepAliveOrKill();
+        if (keepAlive()) {
+            aumentarTicksDeVida();
+        } else {
+            getMundo().addEntidadesToKill(this);
+        }
     }
 
     public void aumentarTicksDeVida() {
         this.ticksDeVida += 1;
     }
 
-    public void keepAliveOrKill() {
+    public boolean keepAlive() {
         if (vida <= 0) {
-            getMundo().addEntidadesToKill(this);
+            return false;
         } else {
-            aumentarTicksDeVida();
+            return true;
         }
     }
 
-    public void checkearCombate() {
-        //Verificar si this.Entidad combate o no combate con cualquier otra Entidad en Mundo.
-        for (Entidad entidad: mundo.getEntidadesTotales()) {
-            if (puedenCombatir(entidad)) {
-                combate(entidad);
-            }
-        }
-    }
 
-    public boolean puedenCombatir(Entidad contrincante) {
-        return false;
-    }
 
     public int getDamage() {
         return damage;
     }
 
-    public void combate(Entidad contrincante) {
+    public void combate() {
 
     }
 
@@ -92,4 +84,5 @@ public class Entidad implements IEntidad{
     public String toString() {
         return "| Id: " + id + " | Tipo: " + this.getTipoEntidad() + " | Vida:" + vida + " | Ticks de vida: " + ticksDeVida + " | ";
     }
+
 }

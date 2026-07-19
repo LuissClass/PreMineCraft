@@ -1,13 +1,13 @@
-package MC.mundoPoliformico0001.Entidades;
+package mc.mundoPoliformico0001.entidades;
 
 // Si lo tiene Steve nunca desaparece.
 // Si esta en el suelo desaparece despues de 5 ticks
 
-import MC.mundoPoliformico0001.TiposDeObjetos.TipoEntidad;
+import mc.mundoPoliformico0001.tiposDeObjetos.TipoEntidad;
 
 public class Item extends Entidad {
     private final int vida = 10;
-    private final int damage = vida / 5;
+    private final int timeDamage = vida / 5;
 
     public Item(int id) {
         super(id, 10, 0);
@@ -22,6 +22,6 @@ public class Item extends Entidad {
     @Override
     public void update() {
         setVida(getVida() - damage);
-        keepAliveOrKill();
+        keepAlive();
     }
 }

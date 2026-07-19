@@ -1,4 +1,4 @@
-package MC.mundoPoliformico0001;
+package mc.mundoPoliformico0001;
 
 //* *
 // Imagina que el "mundo" del juego actualiza t0d0 lo que existe cada cierto tiempo.

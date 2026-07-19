@@ -1,9 +1,9 @@
-package MC.mundoPoliformico0001;
+package mc.mundoPoliformico0001;
 
 // Pasa del dia a la noche y vice versa
 // El dia dura 16 ticks y la noche 8 ticks
 
-import MC.mundoPoliformico0001.TiposDeObjetos.EstadoClima;
+import mc.mundoPoliformico0001.tiposDeObjetos.EstadoClima;
 
 public class Cielo {
     int relojDeTicks = 7;

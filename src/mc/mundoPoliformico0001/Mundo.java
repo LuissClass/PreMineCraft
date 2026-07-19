@@ -1,6 +1,6 @@
-package MC.mundoPoliformico0001;
+package mc.mundoPoliformico0001;
 
-import MC.mundoPoliformico0001.Entidades.*;
+import mc.mundoPoliformico0001.entidades.*;
 
 import java.util.*;
 
@@ -40,15 +40,19 @@ public class Mundo {
         entidad.addMundo(this);
     }
 
+
     void killEntidades() {
         if (!entidadesToKill.isEmpty()) {
             entidadesTotales.removeAll(entidadesToKill);
             for (Entidad entidad : entidadesToKill) {
                 entidad.removeMundo();
+                System.out.println("Ha muerto " + entidad.getTipoEntidad() + " con id: " + entidad.getId());
             }
         }
         entidadesToKill.clear();
     }
+
+
 
     public void addEntidadesToKill(Entidad entidad) {
         entidadesToKill.add(entidad);

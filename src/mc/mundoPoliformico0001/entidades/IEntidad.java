@@ -1,15 +1,12 @@
-package MC.mundoPoliformico0001.Entidades;
+package mc.mundoPoliformico0001.entidades;
 
-import MC.mundoPoliformico0001.Mundo;
-import MC.mundoPoliformico0001.TiposDeObjetos.TipoEntidad;
+import mc.mundoPoliformico0001.Mundo;
+import mc.mundoPoliformico0001.tiposDeObjetos.TipoEntidad;
 
 public interface IEntidad {
     void update();
     void aumentarTicksDeVida();
-    void keepAliveOrKill() ;
-    void checkearCombate();
-    boolean puedenCombatir(Entidad contrincante);
-    void combate(Entidad contrincante);
+    boolean keepAlive() ;
     public int getDamage();
     void addMundo(Mundo mundo);
     public void setVida(int vida);
